@@ -1,32 +1,93 @@
-function addTask() {
-  let taskInput = document.getElementById("task");
-  let taskValue = taskInput.value.trim();
+// Task data
+let tasks = [];
 
-  if (taskValue === "") {
-    alert("Please enter a task!");
-    return;
-  }
+// Form submission event listener
+document.getElementById('task-form').addEventListener('submit', function(event) {
+  event.preventDefault();
 
-  let li = document.createElement("li");
+  // Get form values
+  const title = document.getElementById('title').value;
+  const description = document.getElementById('description').value;
+  const deadline = document.getElementById('deadline').value;
 
-  li.innerHTML = `
-    <span>${taskValue}</span>
-    <div class="buttons">
-      <button class="complete" onclick="completeTask(this)">Complete</button>
-      <button class="delete" onclick="deleteTask(this)">Delete</button>
-    </div>
-  `;
+  // Create task object
+  const task = {
+    title,
+    description,
+    deadline,
+    completed: false
+  };
 
-  document.getElementById("taskList").appendChild(li);
+  // Add task to the list
+  tasks.push(task);
 
-  taskInput.value = ""; // Clear input
+  // Clear form inputs
+  document.getElementById('title').value = '';
+  document.getElementById('description').value = '';
+  document.getElementById('deadline').value = '';
+
+  // Render task list
+  renderTaskList();
+});
+
+// Render task list
+function renderTaskList() {
+  const taskList = document.getElementById('task-list');
+  taskList.innerHTML = '';
+
+  tasks.forEach(function(task, index) {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <h3>${task.title}</h3>
+      <p>${task.deadline}</p>
+      <p>${task.description}</p>
+      <button onclick="editTask(${index})">Edit</button>
+      <button onclick="deleteTask(${index})">Delete</button>
+      <button onclick="toggleTaskStatus(${index})">Mark as ${task.completed ? 'Incomplete' : 'Completed'}</button>
+    `;
+
+    if (task.completed) {
+      li.classList.add('completed');
+    }
+
+    taskList.appendChild(li);
+  });
 }
 
-function completeTask(button) {
-  let taskItem = button.parentElement.parentElement;
-  taskItem.classList.toggle("completed");
+// Edit task
+function editTask(index) {
+  const task = tasks[index];
+
+  // Prompt user for new values
+  const newTitle = prompt('Enter new title:', task.title);
+  const newDescription = prompt('Enter new description:', task.description);
+  const newDeadline = prompt('Enter new deadline:', task.deadline);
+
+  // Update task values
+  task.title = newTitle;
+  task.description = newDescription;
+  task.deadline = newDeadline;
+
+  // Render task list
+  renderTaskList();
 }
 
-function deleteTask(button) {
-  button.parentElement.parentElement.remove();
+// Delete task
+function deleteTask(index) {
+  tasks.splice(index, 1);
+
+  // Render task list
+  renderTaskList();
 }
+
+// Toggle task status
+function toggleTaskStatus(index) {
+  const task = tasks[index];
+  task.completed = !task.completed;
+
+  // Render task list
+  renderTaskList();
+}
+
+// Initial render
+renderTaskList();

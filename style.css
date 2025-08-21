@@ -1,106 +1,175 @@
-* {
-  margin: 0;
+/* General Styles */
+/* Center content properly */
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Task list alignment */
+#task-list {
   padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 700px;
 }
 
 body {
-  background: #1e293b;
-  color: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(120deg, #29094b, #11336e);
+  margin: 0;
+  padding: 0;
+  color: #333;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 
+/* Main Container */
 .container {
-  background: #334155;
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
   padding: 20px;
-  border-radius: 12px;
-  width: 400px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
+/* Title */
 h1 {
   text-align: center;
+  color: #fff;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+/* Form */
+form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  margin-bottom: 40px;
+  width: 60%;
+  margin: 10px;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2575fc;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  padding:10px;
+  font-weight: 600;
+  color: #444;
+}
+
+input[type="text"],
+textarea,
+input[type="date"] {
+  width: 95%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 0.95rem;
+  align-items: center;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 6px rgba(37,117,252,0.4);
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+}
+
+/* Task List */
+h2 {
+  text-align: center;
+  color: #fff;
   margin-bottom: 20px;
 }
 
-.task-input {
-  display: flex;
-  gap: 10px;
-}
-
-.task-input input {
-  flex: 1;
-  padding: 10px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-}
-
-.task-input button {
-  background: #06b6d4;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
-  color: #fff;
-  cursor: pointer;
-}
-
-.task-input button:hover {
-  background: #0891b2;
-}
-
 ul {
-  margin-top: 20px;
-  list-style: none;
+  list-style-type: none;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  gap: 5px;
+  align-items: flex-end;
 }
 
 li {
-  background: #475569;
-  margin-bottom: 10px;
+  background: #fff;
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+li:hover {
+  transform: translateY(-5px);
+}
+
+li h3 {
+  margin: 0 0 8px;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+li p {
+  margin: 5px 0;
+  color: #555;
+}
+li button{
   padding: 10px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  margin: 10px;
+  align-items: flex-end;
+  width: 30%;
 }
 
-li.completed {
+/* Completed Task */
+.completed {
+  background: #e0ffe5;
+  border-left: 6px solid #28a745;
+  opacity: 0.85;
+}
+.completed h3{
   text-decoration: line-through;
-  background: #22c55e; /* Green when completed */
-  color: white;
 }
-
-.buttons {
-  display: flex;
-  gap: 8px;
-}
-
-button.complete {
-  background: #3b82f6;
-  border: none;
-  padding: 5px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  color: white;
-}
-
-button.complete:hover {
-  background: #2563eb;
-}
-
-button.delete {
-  background: #ef4444;
-  border: none;
-  padding: 5px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  color: white;
-}
-
-button.delete:hover {
-  background: #dc2626;
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
 }
